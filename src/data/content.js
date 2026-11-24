@@ -122,6 +122,12 @@ export const leadership = [
  */
 export const videos = [
   {
+    title: 'Presentation and demo of throughline project',
+    date: '2026-11-24',
+    youtubeId: 'U5rbP8HdEeU',
+    description: '',
+  },
+  {
     title: 'What you can expect to see on my portfolio',
     date: '2026-11-16',
     youtubeId: 'u2NlAEPPans',
@@ -151,10 +157,10 @@ export const videos = [
  * External documents or write-ups (PDFs, Notion, blog posts, etc.)
  */
 export const documents = [
-  // {
-  //   title: 'Sample Write-up Placeholder',
-  //   date: '2026-02-01',
-  //   href: 'https://github.com/jahleeljackson',
-  //   type: 'Link',
-  // },
+  {
+    title: 'Technical Resumé',
+    date: '2026-11-17',
+    href: '/tech_resume.pdf',
+    type: 'PDF',
+  },
 ];
