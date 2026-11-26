@@ -66,6 +66,12 @@ export const education = [
 
 export const projects = [
   {
+    name: 'Throughline - A social reading app',
+    context: 'Independent Project',
+    description:
+      'A social reading app that allows users to share annotations and connect with others over books.',
+  },
+  {
     name: '[XGB]oosted [Orc]hestrator - Python CLI Tool',
     context: 'Independent Project',
     description:
