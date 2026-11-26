@@ -125,7 +125,13 @@ export const videos = [
     title: 'Presentation and demo of throughline project',
     date: '2026-11-24',
     youtubeId: 'U5rbP8HdEeU',
-    description: '',
+    description: 'First iteration of throughline project',
+  },
+  {
+    title: 'Literacy talk at elementary school',
+    date: '2026-11-13',
+    youtubeId: 'ing3JfdUqnc',
+    description: 'Telling 5th graders a story about how reading changed my life',
   },
   {
     title: 'What you can expect to see on my portfolio',
