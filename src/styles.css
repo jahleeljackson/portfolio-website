@@ -253,12 +253,39 @@ code {
   width: 100%;
 }
 
+.hero-portrait {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-portrait::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: -3%;
+  border-radius: 1.25rem;
+  background: #8c59f2;
+  filter: blur(18px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero-portrait picture {
+  display: block;
+}
+
 .hero-portrait img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: var(--bg-elevated);
   border: 1px solid var(--accent);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 22px rgba(140, 89, 242, 0.42),
+    0 0 8px rgba(140, 89, 242, 0.2);
 }
 
 .eyebrow {

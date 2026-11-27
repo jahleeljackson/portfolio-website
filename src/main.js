@@ -31,8 +31,101 @@ function renderHero() {
   document.getElementById('hero-bio').textContent = profile.bio;
 
   const portrait = document.getElementById('portrait');
-  portrait.src = profile.portraitSrc;
   portrait.alt = profile.portraitAlt;
+  // Keep the photo in the HTML so the browser can fetch it before JS runs.
+  // Only swap if content.js points somewhere else.
+  const source = portrait.parentElement?.querySelector('source');
+  if (source && source.getAttribute('srcset') !== profile.portraitSrc) {
+    source.srcset = profile.portraitSrc;
+  }
+  if (portrait.getAttribute('src') !== profile.portraitSrc && !source) {
+    portrait.src = profile.portraitSrc;
+  }
+
+  // #region agent log
+  requestAnimationFrame(() => {
+    const frame = portrait.closest('.hero-portrait');
+    const imgRect = portrait.getBoundingClientRect();
+    const before = frame ? getComputedStyle(frame, '::before') : null;
+    const blurPx = before ? parseFloat(before.filter.replace(/[^0-9.]/g, '')) || 0 : 0;
+    const beforeRect = before
+      ? {
+          top: parseFloat(before.top),
+          right: parseFloat(before.right),
+          bottom: parseFloat(before.bottom),
+          left: parseFloat(before.left),
+          width: parseFloat(before.width),
+          height: parseFloat(before.height),
+          opacity: before.opacity,
+          background: before.backgroundColor,
+          filter: before.filter,
+        }
+      : null;
+    const insetPastEdge = beforeRect
+      ? {
+          top: beforeRect.top - blurPx,
+          left: beforeRect.left - blurPx,
+          right: beforeRect.right - blurPx,
+          bottom: beforeRect.bottom - blurPx,
+        }
+      : null;
+    const clips = [];
+    let node = frame;
+    while (node && node !== document.body) {
+      const cs = getComputedStyle(node);
+      if (cs.overflow !== 'visible' || cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
+        const r = node.getBoundingClientRect();
+        clips.push({
+          tag: node.className || node.tagName,
+          overflow: cs.overflow,
+          overflowX: cs.overflowX,
+          overflowY: cs.overflowY,
+          clipsTop: r.top > imgRect.top - 24,
+          clipsBottom: r.bottom < imgRect.bottom + 24,
+        });
+      }
+      node = node.parentElement;
+    }
+    let ruleFound = false;
+    try {
+      for (const sheet of document.styleSheets) {
+        for (const rule of sheet.cssRules) {
+          if (rule.selectorText && rule.selectorText.includes('hero-portrait::before')) {
+            ruleFound = true;
+          }
+        }
+      }
+    } catch (err) {
+      ruleFound = `unreadable:${err.name}`;
+    }
+    fetch('http://127.0.0.1:7423/ingest/73aabe5e-7ed1-4bad-bfa5-b6533717ffcf', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '477f04' },
+      body: JSON.stringify({
+        sessionId: '477f04',
+        runId: 'post-fix',
+        hypothesisId: 'A-E',
+        location: 'main.js:renderHero',
+        message: 'portrait glow geometry',
+        data: {
+          href: location.href,
+          img: { w: imgRect.width, h: imgRect.height, top: imgRect.top },
+          boxShadow: getComputedStyle(portrait).boxShadow,
+          before: beforeRect,
+          blurPx,
+          insetPastEdge,
+          glowEscapesImage: insetPastEdge
+            ? Object.values(insetPastEdge).some((v) => v < 0)
+            : false,
+          clips,
+          ruleFound,
+          reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        },
+        timestamp: Date.now(),
+      }),
+    }).catch(() => {});
+  });
+  // #endregion
 
   const contact = document.getElementById('hero-contact');
   contact.innerHTML = `

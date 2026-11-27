@@ -6,9 +6,9 @@ export const profile = {
     { label: 'GitHub', href: 'https://github.com/jahleeljackson' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/jahleeljackson' },
   ],
-  bio: 'Systems Engineering student who builds technical AI systems and translates complex architectures into clear recommendations for executives and stakeholders. Experienced in multi-agent systems, applied ML, and turning operational problems into measurable technical solutions.',
-  portraitSrc: '/about-image.jpg',
-  portraitAlt: 'Portrait placeholder for Jahleel Jackson',
+  bio: 'Systems Engineering student who builds AI systems and translates complex architectures into clear recommendations for executives and stakeholders. Experienced in multi-agent systems, applied ML, and turning operational problems into measurable technical solutions.',
+  portraitSrc: '/portrait.webp',
+  portraitAlt: 'Jahleel Jackson',
 };
 
 export const experience = [
