@@ -170,9 +170,15 @@ export const videos = [
  */
 export const documents = [
   {
-    title: 'Technical Resumé',
+    title: 'Jahleel\'s Technical Resumé',
     date: '2026-11-17',
     href: '/tech_resume.pdf',
     type: 'PDF',
   },
+  {
+    title: 'Jahleel\'s Scholarship Resumé',
+    date: '2026-1-01',
+    href: 'https://docs.google.com/document/d/1eU0GwpB2oreyZBPmb2YQenO6ksdi9Ot-/edit?usp=sharing&ouid=112590625159079516858&rtpof=true&sd=true',
+    type: 'Google Docs',
+  }
 ];
